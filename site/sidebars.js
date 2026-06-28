@@ -69,8 +69,7 @@ function sectionSidebarItem(bookSlug, sectionSlug) {
 }
 
 const sidebars = {
-  // 无分类/无 md 的专栏不写入静态侧栏，否则 Docusaurus postProcessor 会报错或过滤；
-  // 编辑模式下仍可通过 /api/tree + dispatchRefreshBooksSidebar 显示空专栏。
+  // 无分类/无 md 的专栏不写入静态侧栏，否则 Docusaurus postProcessor 会报错或过滤。
   booksSidebar: loadTopLevelBooks()
     .map(({slug, config}) => {
       const items = listSectionDirs(path.join(booksDir, slug))

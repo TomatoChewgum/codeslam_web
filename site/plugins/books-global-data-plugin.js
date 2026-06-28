@@ -86,8 +86,6 @@ function resolveDocDate(fm, filePath) {
 
 function collectDocCards(booksDir) {
   const cards = [];
-  /** docId -> 磁盘上的完整 .md 原文，供页内编辑在无 raw 拉取时使用 */
-  const docMarkdownById = {};
 
   function walk(absDir) {
     for (const ent of fs.readdirSync(absDir, {withFileTypes: true})) {
@@ -99,7 +97,6 @@ function collectDocCards(booksDir) {
         const id = rel.replace(/\.md$/, '');
         const parts = id.split('/');
         const raw = fs.readFileSync(p, 'utf-8');
-        docMarkdownById[id] = raw;
         const fm = parseSimpleFrontMatter(raw);
         const title = fm.title || ent.name.replace(/\.md$/, '');
         const description = fm.description || '';
@@ -128,7 +125,7 @@ function collectDocCards(booksDir) {
   }
 
   if (fs.existsSync(booksDir)) walk(booksDir);
-  return {cards, docMarkdownById};
+  return {cards};
 }
 
 function listSectionDirs(bookPath) {
@@ -189,7 +186,7 @@ export default function booksGlobalDataPlugin(context) {
     name: 'books-global-data-plugin',
     async loadContent() {
       const booksDir = path.join(context.siteDir, 'books');
-      const {cards: docCards, docMarkdownById} = collectDocCards(booksDir);
+      const {cards: docCards} = collectDocCards(booksDir);
       docCards.sort((a, b) => {
         if (b.dateSort !== a.dateSort) return b.dateSort - a.dateSort;
         return a.title.localeCompare(b.title, 'zh-Hans');
@@ -205,7 +202,6 @@ export default function booksGlobalDataPlugin(context) {
       return {
         books,
         docCards,
-        docMarkdownById,
       };
     },
     async contentLoaded({content, actions}) {

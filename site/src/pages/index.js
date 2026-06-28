@@ -5,13 +5,6 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import clsx from 'clsx';
-import {
-  mergeBooksWithOverrides,
-  readKbOverrides,
-  removeBookOverridesBySlugs,
-  useKbOverridesRev,
-} from '@site/src/lib/kbLocalStore';
-import {getTree} from '@site/src/lib/kbApiClient';
 import styles from './index.module.css';
 
 const BOOKS_PER_PAGE = 4;
@@ -30,6 +23,13 @@ function articleSummary(doc) {
   return '';
 }
 
+function bookEntryPath(book) {
+  if (book.entry != null && book.entry !== '') {
+    return `/books/${book.entry}`;
+  }
+  return `/books/${book.slug}`;
+}
+
 export default function Home() {
   const {siteConfig} = useDocusaurusContext();
   const avatarUrl = useBaseUrl('/img/home-profile.png');
@@ -37,59 +37,18 @@ export default function Home() {
     books: [],
     docCards: [],
   };
-  const {books: pluginBooks = [], docCards = []} = pluginData;
-
-  const [kbHydrated, setKbHydrated] = useState(false);
-  useEffect(() => setKbHydrated(true), []);
-  useEffect(() => {
-    if (!kbHydrated) return;
-    let cancelled = false;
-    (async () => {
-      try {
-        const data = await getTree();
-        if (cancelled) return;
-        const serverBooks = new Set((data?.books || []).map((b) => b.slug));
-        const o = readKbOverrides();
-        const stale = (o.extraBooks || [])
-          .map((b) => b?.slug)
-          .filter((slug) => slug && !serverBooks.has(slug));
-        if (stale.length > 0) {
-          removeBookOverridesBySlugs(stale);
-        }
-      } catch {
-        /* ignore: kb api 不可用时保持现状 */
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [kbHydrated]);
-  const kbOverrideRev = useKbOverridesRev();
-  const mergedBooks = useMemo(() => {
-    const o = kbHydrated
-      ? readKbOverrides()
-      : {
-          bookTitles: {},
-          hiddenBookSlugs: [],
-          extraBooks: [],
-          sectionTitles: {},
-          hiddenSectionKeys: [],
-          docTitles: {},
-          hiddenDocIds: [],
-        };
-    return mergeBooksWithOverrides(pluginBooks, o, docCards);
-  }, [pluginBooks, docCards, kbHydrated, kbOverrideRev]);
+  const {books = [], docCards = []} = pluginData;
 
   const [bookPage, setBookPage] = useState(0);
   const [articlePage, setArticlePage] = useState(0);
 
-  const bookPageCount = Math.max(1, Math.ceil(mergedBooks.length / BOOKS_PER_PAGE));
+  const bookPageCount = Math.max(1, Math.ceil(books.length / BOOKS_PER_PAGE));
   const articlePageCount = Math.max(1, Math.ceil(docCards.length / ARTICLES_PER_PAGE));
 
   useEffect(() => {
     const max = Math.max(0, bookPageCount - 1);
     setBookPage((p) => Math.min(p, max));
-  }, [mergedBooks.length, bookPageCount]);
+  }, [books.length, bookPageCount]);
 
   useEffect(() => {
     const max = Math.max(0, articlePageCount - 1);
@@ -97,8 +56,8 @@ export default function Home() {
   }, [docCards.length, articlePageCount]);
 
   const booksVisible = useMemo(
-    () => mergedBooks.slice(bookPage * BOOKS_PER_PAGE, (bookPage + 1) * BOOKS_PER_PAGE),
-    [mergedBooks, bookPage],
+    () => books.slice(bookPage * BOOKS_PER_PAGE, (bookPage + 1) * BOOKS_PER_PAGE),
+    [books, bookPage],
   );
 
   const articlesVisible = useMemo(
@@ -108,8 +67,8 @@ export default function Home() {
   );
 
   const docsHomePath =
-    mergedBooks[0]?.entry != null && mergedBooks[0].entry !== ''
-      ? `/books/${mergedBooks[0].entry}`
+    books[0]?.entry != null && books[0].entry !== ''
+      ? `/books/${books[0].entry}`
       : '/books/slam-knowledge-base/slam-core/overview';
 
   const articleCount = docCards.length;
@@ -140,14 +99,7 @@ export default function Home() {
                 ) : null}
                 <div className={styles.bookTrack}>
                   {booksVisible.map((book) => (
-                    <Link
-                      key={book.slug}
-                      className={styles.bookChip}
-                      to={
-                        book.entry != null && book.entry !== ''
-                          ? `/books/${book.entry}`
-                          : `/compose?book=${encodeURIComponent(book.slug)}`
-                      }>
+                    <Link key={book.slug} className={styles.bookChip} to={bookEntryPath(book)}>
                       {book.title}
                     </Link>
                   ))}
@@ -240,7 +192,7 @@ export default function Home() {
                   <div className={styles.statLabel}>分类</div>
                 </div>
                 <div className={styles.stat}>
-                  <div className={styles.statNum}>{mergedBooks.length}</div>
+                  <div className={styles.statNum}>{books.length}</div>
                   <div className={styles.statLabel}>专栏</div>
                 </div>
               </div>
@@ -267,15 +219,9 @@ export default function Home() {
               <div className={styles.widgetTitle}>专栏入口</div>
               <p className={styles.widgetHint}>每个专栏对应仓库中独立 book 目录，可按需继续添加。</p>
               <ul className={styles.widgetList}>
-                {mergedBooks.map((b) => (
+                {books.map((b) => (
                   <li key={b.slug} className={styles.widgetRow}>
-                    <Link
-                      className={styles.widgetLink}
-                      to={
-                        b.entry != null && b.entry !== ''
-                          ? `/books/${b.entry}`
-                          : `/compose?book=${encodeURIComponent(b.slug)}`
-                      }>
+                    <Link className={styles.widgetLink} to={bookEntryPath(b)}>
                       {b.title}
                     </Link>
                     <span className={styles.widgetMeta}>{b.articleCount ?? 0} 篇</span>
@@ -285,7 +231,6 @@ export default function Home() {
             </div>
           </aside>
         </div>
-
       </main>
     </Layout>
   );

@@ -12,7 +12,6 @@ import DocItemContent from '@theme/DocItem/Content';
 import DocBreadcrumbs from '@theme/DocBreadcrumbs';
 import ContentVisibility from '@theme/ContentVisibility';
 import DocHeadingNavSync from '../DocHeadingNavSync';
-import DocPageEditor from '@site/src/components/DocPageEditor';
 
 import styles from './styles.module.css';
 
@@ -47,9 +46,7 @@ export default function DocItemLayout({children}) {
             <DocBreadcrumbs />
             <DocVersionBadge />
             {docTOC.mobile}
-            <DocPageEditor>
-              <DocItemContent>{children}</DocItemContent>
-            </DocPageEditor>
+            <DocItemContent>{children}</DocItemContent>
             <DocItemFooter />
           </article>
           <DocItemPaginator />

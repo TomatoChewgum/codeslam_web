@@ -15,6 +15,9 @@ site/.cache-loader/
 !.env.example
 web_demo/reactpress/.env
 
+# Local demos (not part of Pages site)
+web_demo/
+
 # Misc
 .DS_Store
 npm-debug.log*

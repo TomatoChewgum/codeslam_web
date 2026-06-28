@@ -1,0 +1,429 @@
+/**
+ * 文档站「极简」视觉：白底、细线分割、中文无衬线正文。
+ * 说明：无法也不应复制第三方站点资源与像素级样式，此处为独立实现的相近观感。
+ */
+
+:root {
+  /* 代码块行高亮背景（官方说明：https://docusaurus.io/zh-CN/docs/markdown-features/code-blocks#line-highlighting） */
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+
+  /* CodeSLAM 顶栏品牌色（深青底 + 高亮点缀，与字标图协调） */
+  --codeslam-nav-bg: #0a4a52;
+  --codeslam-nav-border: rgba(0, 0, 0, 0.18);
+  --codeslam-nav-text: #e8f4f6;
+  --codeslam-nav-muted: #9ec5cc;
+  --codeslam-nav-accent: #ffb84d;
+
+  /* 顶栏与首页（及页脚）共用版心，保证左右边线与导航对齐 */
+  --codeslam-layout-max-width: 1280px;
+  --codeslam-layout-padding-x: 24px;
+
+  /* 偏中性蓝，接近常见企业文档站链接色 */
+  --ifm-color-primary: #1677ff;
+  --ifm-color-primary-dark: #1366d6;
+  --ifm-color-primary-darker: #115cbf;
+  --ifm-color-primary-darkest: #0e4a99;
+  --ifm-color-primary-light: #3d8dff;
+  --ifm-color-primary-lighter: #5c9fff;
+  --ifm-color-primary-lightest: #8bb8ff;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #333333;
+  --ifm-heading-color: #1f1f1f;
+  --ifm-navbar-height: 48px;
+  --ifm-global-radius: 2px;
+  --ifm-code-font-size: 90%;
+  --ifm-font-size-base: 14px;
+  --ifm-line-height-base: 1.75;
+  --ifm-hr-background-color: #f0f0f0;
+  --doc-sidebar-width: 268px;
+}
+
+/* 侧栏空分类/空专栏提示行 */
+.codeslamSidebarEmptyHint {
+  color: rgba(0, 0, 0, 0.45);
+  cursor: default;
+  user-select: none;
+  font-size: 12px;
+  line-height: 1.6;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+}
+
+html[data-theme='dark'] {
+  color-scheme: light;
+}
+
+/* 顶栏：CodeSLAM 品牌条，内容区宽度居中（对齐参考站观感） */
+.navbar {
+  background: var(--codeslam-nav-bg);
+  border-bottom: 1px solid var(--codeslam-nav-border);
+  box-shadow: none;
+  padding: 0;
+  min-height: 52px;
+  /* Infima 默认 display:flex；单个子项 navbar__inner 需在宽屏下水平居中 */
+  justify-content: center;
+}
+
+.navbar__inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--codeslam-layout-max-width);
+  flex: 0 1 auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--codeslam-layout-padding-x);
+}
+
+/*
+ * Layout 的 .main-wrapper 为 flex 列且默认 align-items: stretch，
+ * main 会被拉满整屏宽，导致与顶栏版心错位。首页 main.codeslam-page-main 单独收紧并居中。
+ */
+.main-wrapper > main.codeslam-page-main {
+  box-sizing: border-box;
+  align-self: center;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: var(--codeslam-layout-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--codeslam-layout-padding-x);
+  padding-right: var(--codeslam-layout-padding-x);
+}
+
+/* 字标图已含品牌名时隐藏重复文案，保留于 DOM 便于无障碍与 SEO */
+.navbar__brand .navbar__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.navbar__logo {
+  height: auto;
+}
+
+.navbar__logo img {
+  height: 38px;
+  width: auto;
+  max-width: min(280px, 52vw);
+  object-fit: contain;
+}
+
+.navbar__link {
+  color: var(--codeslam-nav-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.navbar__link:hover {
+  color: var(--codeslam-nav-accent);
+}
+
+.navbar__link--active {
+  color: var(--codeslam-nav-accent);
+  font-weight: 600;
+}
+
+.navbar__toggle {
+  color: var(--codeslam-nav-text);
+}
+
+/* 文档页：左侧目录 — 白底、细分割线 */
+.theme-doc-sidebar-container {
+  border-right: 1px solid #e8e8e8;
+  background: #ffffff;
+  width: var(--doc-sidebar-width);
+}
+
+.theme-doc-sidebar-menu {
+  padding: 8px 0 24px;
+}
+
+.menu {
+  font-size: 13px;
+  padding: 0 10px;
+}
+
+.menu__link {
+  border-radius: 2px;
+  color: #595959;
+  padding: 6px 8px;
+  line-height: 1.5;
+}
+
+.menu__link:hover {
+  background: #f5f5f5;
+  color: #262626;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 500;
+  background: #e6f4ff;
+  color: #0958d9;
+}
+
+/* 文内 h2 子导航：与普通目录一致，不使用蓝色虚线、不变色为链接蓝 */
+.menu__list--h2nav {
+  margin: 4px 0 0;
+  padding-left: 10px;
+}
+
+.menu__link--h2nav,
+.menu__link--h2nav:visited {
+  font-size: 12px;
+  color: #595959;
+  font-weight: 400;
+  padding: 4px 6px;
+  line-height: 1.45;
+}
+
+.menu__link--h2nav:hover {
+  color: #262626;
+  background: #f5f5f5;
+}
+
+/* 滚动定位到的当前 h2：与当前文档项同款高亮框 */
+.menu__link--h2nav.menu__link--active {
+  font-weight: 500;
+  background: #e6f4ff;
+  color: #0958d9;
+}
+
+.menu__link--h2nav.menu__link--active:hover {
+  background: #e6f4ff;
+  color: #0958d9;
+}
+
+/* 侧栏分组箭头：收起朝右，展开朝下（与 Infima 默认「上/下」区分） */
+.menu__link--sublist:after,
+.menu__link--sublist-caret:after,
+.menu__caret:before {
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%238c8c8c" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>')
+    center / 12px 12px no-repeat;
+  filter: none;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.menu__list-item--collapsed .menu__link--sublist:after,
+.menu__list-item--collapsed .menu__link--sublist-caret:after,
+.menu__list-item--collapsed .menu__caret:before {
+  transform: rotate(0deg);
+}
+
+/* 正文区：收窄阅读宽度、弱化装饰 */
+.theme-doc-markdown {
+  max-width: 860px;
+  padding-top: 4px;
+}
+
+.theme-doc-markdown h1 {
+  font-size: 28px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #1f1f1f;
+  letter-spacing: 0;
+  border-bottom: none;
+}
+
+/* 正文一级章节（Markdown 的 ## -> h2）。MDX 内容在 .markdown 容器内，不能用 > h2 选择器 */
+.theme-doc-markdown h2 {
+  font-size: 20px;
+  margin-top: 28px;
+  margin-bottom: 14px;
+  font-weight: 600;
+  color: #262626;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #eceff3;
+}
+
+
+.theme-doc-markdown h3 {
+  font-size: 16px;
+  margin-top: 22px;
+  font-weight: 600;
+  color: #434343;
+}
+
+.theme-doc-markdown p,
+.theme-doc-markdown li {
+  color: #434343;
+  line-height: 1.85;
+}
+
+.theme-doc-markdown a {
+  color: var(--ifm-color-primary);
+}
+
+.theme-doc-markdown blockquote {
+  border-left: 3px solid #d9d9d9;
+  background: #fafafa;
+  margin: 14px 0;
+  padding: 8px 14px;
+  color: #595959;
+}
+
+.theme-doc-markdown table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.theme-doc-markdown table th,
+.theme-doc-markdown table td {
+  border: 1px solid #f0f0f0;
+  padding: 8px 10px;
+}
+
+.theme-doc-markdown table th {
+  background: #fafafa;
+  font-weight: 500;
+}
+
+/* 右侧目录：小字、弱化 */
+.table-of-contents {
+  font-size: 12px;
+}
+
+.table-of-contents__link {
+  color: #8c8c8c;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 500;
+}
+
+.theme-doc-toc-mobile {
+  padding: 0 0 8px;
+}
+
+/* 面包屑：更小更淡 */
+.theme-doc-breadcrumbs {
+  display: none;
+}
+
+.breadcrumbs__link,
+.breadcrumbs__item--active .breadcrumbs__link {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* 分页：细线、低对比 */
+.pagination-nav {
+  margin-top: 40px;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+}
+
+.pagination-nav__link {
+  border: 1px solid #f0f0f0;
+  border-radius: 2px;
+}
+
+.pagination-nav__sublabel {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.pagination-nav__label {
+  font-size: 13px;
+  color: #434343;
+}
+
+/* 页脚（非文档页）：极简一条线，版心与顶栏一致 */
+.footer {
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+  padding: 16px 0;
+}
+
+.footer .container {
+  max-width: var(--codeslam-layout-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--codeslam-layout-padding-x);
+  padding-right: var(--codeslam-layout-padding-x);
+}
+
+.footer__copyright {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* 文档主区域与容器：减少多余留白 */
+.padding-top--md {
+  padding-top: 12px !important;
+}
+
+.padding-bottom--lg {
+  padding-bottom: 32px !important;
+}
+
+/* ========== 正文代码块：VS Code Dark 风格（Prism vsDark + 顶栏/行号） ========== */
+.theme-doc-markdown .vscode-style-code-block.theme-code-block {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 6px;
+  border: 1px solid #252526;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.theme-doc-markdown .vscode-style-code-block.theme-code-block [data-code-block-heading] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.theme-doc-markdown .vscode-style-code-block.theme-code-block pre {
+  font-size: inherit;
+}
+
+/* 行号：深灰底，与 #1e1e1e 正文区区分 */
+.theme-doc-markdown .vscode-style-code-block span[class*='codeLineNumber'] {
+  background: #1e1e1e !important;
+  border-right: 1px solid #2b2b2b;
+  padding-left: 0.65rem !important;
+  padding-right: 0.55rem !important;
+  user-select: none;
+}
+
+.theme-doc-markdown .vscode-style-code-block span[class*='codeLineNumber']::before {
+  color: #858585 !important;
+  opacity: 1 !important;
+}
+
+/* vsDark 代码块内再微调行高亮（覆盖 :root 默认值） */
+.theme-doc-markdown .vscode-style-code-block.theme-code-block {
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.09);
+}
+
+/* 深色代码块上复制/换行按钮默认略可见（主题默认 hover 才出现） */
+.theme-doc-markdown .vscode-style-code-block.theme-code-block [class*='buttonGroup'] button {
+  opacity: 0.55 !important;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #d4d4d4;
+}
+
+.theme-doc-markdown .vscode-style-code-block.theme-code-block [class*='buttonGroup'] button:hover,
+.theme-doc-markdown .vscode-style-code-block.theme-code-block [class*='buttonGroup'] button:focus-visible {
+  opacity: 1 !important;
+  background: #2a2d2e;
+}

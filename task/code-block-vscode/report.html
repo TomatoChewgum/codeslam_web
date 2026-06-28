@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>代码块 VS Code 风格</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1f1f1f; }
+    code { background: #f5f5f5; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>文档代码块：VS Code Dark 与顶栏</h1>
+  <p>基于 Docusaurus 内置 Prism（<code>prism-react-renderer</code> 的 <code>vsDark</code> 主题），无需额外语法高亮库。</p>
+  <h2>Markdown 写法（与官方一致）</h2>
+  <p>官方文档：<a href="https://www.docusaurus.io/zh-CN/docs/markdown-features/code-blocks">代码块 · Docusaurus</a></p>
+  <p>标题（<code>title</code>）、行号（<code>showLineNumbers</code>）、行高亮（<code>{1,4-6}</code> 或魔法注释）均按官方元数据字符串写法。</p>
+  <p>示例：</p>
+  <pre><code>```python showLineNumbers
+print("hi")
+```</code></pre>
+  <pre><code>```cpp title="helloworld.hpp" showLineNumbers
+#pragma once
+```</code></pre>
+  <p>关闭行号：不写 <code>showLineNumbers</code> 即可（本站已改为与官方默认一致，行号需显式开启）。</p>
+  <h2>涉及文件</h2>
+  <ul>
+    <li><code>site/docusaurus.config.js</code> — <code>prism.theme / darkTheme: vsDark</code></li>
+    <li><code>site/src/theme/CodeBlock/Content/String/index.js</code> — 默认 <code>showLineNumbers</code></li>
+    <li><code>site/src/theme/CodeBlock/Layout/index.js</code> — 无 title 时显示语言标签</li>
+    <li><code>site/src/css/custom.css</code> — 顶栏、行号、圆角边框</li>
+  </ul>
+  <p><strong>缩进参考线</strong>：Prism 渲染为纯文本，无法在浏览器里 1:1 复刻 VS Code 的缩进竖线；若需要可考虑 Shiki + 自定义 HTML，成本较高。</p>
+</body>
+</html>

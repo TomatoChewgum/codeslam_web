@@ -1,0 +1,6 @@
+{
+  "title": "SLAM 专栏",
+  "order": 1,
+  "description": "涵盖开发环境、TdxQuant、回测与模拟、行情与交易常量等工程文档，可按分类持续扩展。",
+  "entry": "slam-knowledge-base/slam-core/overview"
+}

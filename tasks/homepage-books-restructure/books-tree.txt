@@ -1,0 +1,10 @@
+/home/chewgum/slam/code_slam_blog/github-blog/site/books
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/slam-core
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/trading-and-constants
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/market-and-finance
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/backtest-and-sim
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/dev-environment
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/tdxquant-overview
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/faq
+/home/chewgum/slam/code_slam_blog/github-blog/site/books/slam-knowledge-base/engineering-practice

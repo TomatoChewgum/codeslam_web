@@ -1,0 +1,19 @@
+/**
+ * 必须用「仅含标题行」的窄条做 :hover，不能用外层 li：
+ * li 包含下方展开的子 ul，鼠标在子项上时祖先 li 仍匹配 :hover，会导致多行按钮一起出现。
+ */
+.actionHoverStrip:hover .sectionActions,
+.actionHoverStrip:focus-within .sectionActions {
+  opacity: 1;
+}
+
+.sectionActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  /* 不可再用 pointer-events: none，否则点击会穿透到下层 category Link（#）误触发展开 */
+  pointer-events: auto;
+  transition: opacity 0.12s ease;
+}

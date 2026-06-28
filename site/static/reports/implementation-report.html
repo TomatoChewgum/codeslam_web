@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库重构实施报告</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; margin: 0; background:#f5f7fb; color:#1f2737; }
+    .wrap { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .card { background:#fff; border:1px solid #e6e8ee; border-radius:12px; padding:20px; margin-bottom:16px; }
+    h1,h2 { margin: 0 0 12px; }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .tab { border:1px solid #dbe1ec; background:#fff; border-radius:8px; padding:8px 12px; cursor:pointer; }
+    .tab.active { background:#2369ff; color:#fff; border-color:#2369ff; }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .item { border:1px solid #edf0f5; border-radius:10px; padding:12px; }
+    code { background:#eef3ff; padding:2px 6px; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>GitHub Pages 知识库重构报告</h1>
+      <p>本报告记录了基于 Docusaurus 的多 Book 知识库改造结果，包含结构、功能和维护方式。</p>
+    </div>
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="architecture">架构</button>
+        <button class="tab" data-tab="features">功能</button>
+        <button class="tab" data-tab="workflow">发布流程</button>
+      </div>
+      <section class="panel active" id="architecture">
+        <div class="grid">
+          <div class="item">
+            <h2>目录模型</h2>
+            <p><code>site/books/&lt;bookSlug&gt;/</code> 表示一本书，配套 <code>book.config.json</code> 管理排序和标题。</p>
+          </div>
+          <div class="item">
+            <h2>导航生成</h2>
+            <p><code>sidebars.js</code> 按目录读取配置，自动生成左侧导航，便于后续扩展。</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="features">
+        <div class="grid">
+          <div class="item">
+            <h2>文档站样式</h2>
+            <p>采用简洁布局：顶部导航、左侧目录、右侧正文，贴近目标站阅读体验。</p>
+          </div>
+          <div class="item">
+            <h2>后台编辑</h2>
+            <p><code>/admin</code> 支持 Markdown 编辑、实时预览、加密 token 保存与一键上传。</p>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="workflow">
+        <div class="item">
+          <h2>更新链路</h2>
+          <p>编辑 -> GitHub API 提交 -> 仓库更新 -> GitHub Pages 自动构建 -> 线上生效。</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

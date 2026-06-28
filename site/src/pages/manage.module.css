@@ -1,0 +1,80 @@
+.main {
+  padding: 20px 0 40px;
+}
+
+.page {
+  width: min(1200px, 96vw);
+  margin: 0 auto;
+}
+
+.hint {
+  color: #667085;
+}
+
+.status {
+  min-height: 24px;
+  color: #0c7a43;
+  margin-bottom: 8px;
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.row input,
+.row select,
+.row button {
+  height: 34px;
+}
+
+.row input,
+.row select {
+  min-width: 180px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 0 10px;
+}
+
+.row button {
+  border: 1px solid #d0d5dd;
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.tree {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.itemRow code {
+  color: #475467;
+}
+
+.editor {
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

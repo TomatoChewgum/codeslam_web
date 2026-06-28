@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>首页与 Book 目录重组 — 实施报告</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #1a2332;
+      --text: #e8eef7;
+      --muted: #8b9cb3;
+      --accent: #4d9fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Segoe UI", "PingFang SC", sans-serif;
+      background: linear-gradient(160deg, #0b0f14, #121a24 40%, #0f1419);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    header {
+      padding: 48px 24px 32px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.75rem; font-weight: 700; }
+    .sub { color: var(--muted); font-size: 0.95rem; }
+    main { max-width: 880px; margin: 0 auto; padding: 0 24px 64px; }
+    details {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    summary {
+      cursor: pointer;
+      padding: 16px 20px;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▸"; color: var(--accent); transition: transform 0.2s; }
+    details[open] summary::after { transform: rotate(90deg); }
+    .body { padding: 0 20px 18px; color: var(--muted); font-size: 0.92rem; }
+    .body ul { margin: 0; padding-left: 1.2rem; }
+    .body li { margin: 6px 0; }
+    code {
+      background: rgba(0,0,0,0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(77, 159, 255, 0.15);
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-right: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="pill">Docusaurus 3.9</span>
+    <span class="pill">zh-Hans</span>
+    <h1>知识库站点：首页与目录层级</h1>
+    <p class="sub">任务目录：<code>tasks/homepage-books-restructure/</code> · 构建已通过 <code>npm run build</code></p>
+  </header>
+  <main>
+    <details open>
+      <summary>目录模型</summary>
+      <div class="body">
+        <ul>
+          <li><code>site/books/&lt;bookRoot&gt;/</code> 表示一本独立知识库（当前示例：<code>slam-knowledge-base</code>）。</li>
+          <li>其下每个子目录为一类「列表/分类」，内含 Markdown 文章；分类标题仍由该目录的 <code>book.config.json</code> 提供。</li>
+          <li>book 根目录的 <code>book.config.json</code> 含 <code>title</code>、<code>description</code>、<code>entry</code>（进入该库的默认文档 id 路径）。</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>首页功能</summary>
+      <div class="body">
+        <ul>
+          <li>左侧：知识库卡片（点击进入对应 <code>entry</code> 文档）；下方为全部文章卡片列表（标题、分类、字数与阅读时间估算、摘要、阅读全文）。</li>
+          <li>右侧：个人介绍卡片（头像、统计、入口按钮）、最新文章简表、知识库入口列表。</li>
+          <li>文章元数据由构建期插件扫描 front matter 注入 <code>books-global-data-plugin</code> 全局数据。</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>后台编辑（/admin）</summary>
+      <div class="body">
+        <ul>
+          <li>GitHub 同步先拉取 <code>site/books</code> 下 book 根目录，再拉取所选 book 下的分类目录。</li>
+          <li>发布路径为 <code>site/books/&lt;bookRoot&gt;/&lt;section&gt;/&lt;文件名&gt;.md</code>。</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>外部内容抓取说明</summary>
+      <div class="body">
+        <p>本次未调用 Firecrawl（当前环境未挂载该 MCP）。若需对线上站点做对比抓取，可在本地配置 Firecrawl 后复测首页与设计稿一致性。</p>
+      </div>
+    </details>
+  </main>
+  <footer>生成于本地工作区 · 仅作任务留档</footer>
+  <script>
+    document.querySelectorAll("details").forEach((d, i) => {
+      d.addEventListener("toggle", () => {
+        if (!d.open) return;
+        document.querySelectorAll("details").forEach((o) => {
+          if (o !== d && o.hasAttribute("data-accordion")) o.open = false;
+        });
+      });
+      if (i > 0) d.setAttribute("data-accordion", "");
+    });
+  </script>
+</body>
+</html>

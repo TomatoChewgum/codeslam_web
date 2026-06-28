@@ -1,0 +1,364 @@
+.layoutRoot {
+  background: #f5f6f8;
+}
+
+/* 版心与左右 padding 由全局 .codeslam-page-main 控制，与 .navbar__inner 同源变量 */
+.shell {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 268px;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mainCol {
+  min-width: 0;
+}
+
+.section {
+  margin-bottom: 22px;
+}
+
+.sectionTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8c8c8c;
+  letter-spacing: 0.02em;
+}
+
+.bookChip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e6e8ee;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f1f1f;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    color 0.15s ease;
+}
+
+.bookChip:hover {
+  border-color: #b8d4ff;
+  color: var(--ifm-color-primary);
+  box-shadow: 0 2px 10px rgba(22, 119, 255, 0.1);
+}
+
+/* 专栏横向分页：单行展示当前页，两侧切换 */
+.bookPagerBlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+}
+
+.bookPagerBlockWithNav {
+  gap: 6px;
+}
+
+.bookTrack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  overflow: hidden;
+  align-items: center;
+}
+
+.pagerSideBtn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #e0e4eb;
+  background: #fff;
+  color: #434343;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pagerSideBtn:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background: #f0f7ff;
+}
+
+.pagerSideBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagerMeta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #a3a3a3;
+  text-align: center;
+}
+
+.articleList {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #eceef2;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  padding: 2px 0;
+}
+
+.articleItem {
+  padding: 12px 20px 11px;
+}
+
+.articleItem + .articleItem {
+  border-top: 1px solid #f0f0f0;
+}
+
+.articleTitle {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.articleTitle a {
+  color: #141414;
+  text-decoration: none;
+}
+
+.articleTitle a:hover {
+  color: var(--ifm-color-primary);
+}
+
+.summary {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9a9a9a;
+}
+
+.articlePager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 20px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.pagerBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  background: #fafafa;
+  font-size: 13px;
+  color: #434343;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.pagerBtn:hover:not(:disabled) {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+  background: #f0f7ff;
+}
+
+.pagerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagerMetaInline {
+  font-size: 13px;
+  color: #a3a3a3;
+  min-width: 7em;
+  text-align: center;
+}
+
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.metaItem {
+  white-space: nowrap;
+}
+
+.metaDot {
+  margin: 0 8px;
+  color: #d9d9d9;
+  user-select: none;
+}
+
+.metaDate {
+  color: #8c8c8c;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sideCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  border: 1px solid #eceef2;
+}
+
+.avatar {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  object-fit: cover;
+  border: 2px solid #f0f0f0;
+}
+
+.profileName {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.profileTagline {
+  text-align: center;
+  font-size: 13px;
+  color: #8c8c8c;
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.stat {
+  text-align: center;
+}
+
+.statNum {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  line-height: 1.2;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-top: 2px;
+}
+
+.aboutBtn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--ifm-color-primary);
+  color: #fff !important;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.aboutBtn:hover {
+  filter: brightness(1.05);
+  color: #fff !important;
+}
+
+.widgetTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: #8c8c8c;
+  margin: 0 0 12px;
+}
+
+.widgetHint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #8c8c8c;
+}
+
+.widgetList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.widgetRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 13px;
+}
+
+.widgetRow:last-child {
+  border-bottom: none;
+}
+
+.widgetLink {
+  color: #262626;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widgetLink:hover {
+  color: var(--ifm-color-primary);
+}
+
+.widgetMeta {
+  font-size: 11px;
+  color: #bfbfbf;
+  flex-shrink: 0;
+}
